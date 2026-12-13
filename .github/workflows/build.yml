@@ -27,7 +27,7 @@ jobs:
 
       - name: Сборка .exe через PyInstaller (.spec)
         run: |
-          python -m PyInstaller --clean LogicTestServer.spec
+          python -m PyInstaller --clean LogicTestTeacher.spec
 
       - name: Загрузка готового файла в артефакты сборки
         uses: actions/upload-artifact@v4
