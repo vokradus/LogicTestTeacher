@@ -1,0 +1,6 @@
+future
+tksheet
+screeninfo
+requests
+psutil
+pillow

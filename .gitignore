@@ -1,0 +1,16 @@
+# Виртуальное окружение
+.venv/
+venv/
+
+# Временные файлы PyInstaller и скомпилированные .exe (их соберет сам GitHub)
+build/
+dist/
+__pycache__/
+*.pyc
+
+# Настройки PyCharm
+.idea/
+
+server_storage/
+LogicTestServer.exe
+students_results.db
