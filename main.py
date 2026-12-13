@@ -58,54 +58,6 @@ def download_from_repo(repo_url, save_path):
             for chunk in r.iter_content(chunk_size=8192):
                 if chunk:
                     f.write(chunk)
-    # # Эндпоинт GitHub API для получения последнего релиза
-    # api_url = f'{repo_url}/releases/latest'
-    #
-    # # GitHub API требует обязательный заголовок User-Agent
-    # headers = {"User-Agent": "Python-App-Updater"}
-    #
-    # try:
-    #     req = urllib.request.Request(api_url, headers=headers)
-    #     with urllib.request.urlopen(req) as response:
-    #         release_data = json.loads(response.read().decode("utf-8"))
-    #
-    #     tag_name = release_data.get("tag_name", "неизвестна")
-    #     print(f"Найдена последняя версия: {tag_name}")
-    #
-    #     # Ищем первый файл с расширением .exe среди прикрепленных файлов (assets)
-    #     exe_asset = None
-    #     for asset in release_data.get("assets", []):
-    #         if asset["name"].endswith(".exe"):
-    #             exe_asset = asset
-    #             break
-    #
-    #     if not exe_asset:
-    #         print("В последнем релизе не найдено .exe файлов.")
-    #         return False
-    #
-    #     download_url = exe_asset["browser_download_url"]
-    #     file_name = save_path
-    #
-    #     print(f"Скачивание {exe_asset['name']}...")
-    #
-    #     # Скачиваем сам файл
-    #     opener = urllib.request.build_opener()
-    #     opener.addheaders = [("User-Agent", "Python-App-Updater")]
-    #     urllib.request.install_opener(opener)
-    #     urllib.request.urlretrieve(download_url, file_name)
-    #
-    #     print(f"Успешно сохранено как: {file_name}")
-    #     return True
-    #
-    # except urllib.error.HTTPError as e:
-    #     if e.code == 404:
-    #         print("Репозиторий не найден или в нем еще нет ни одного релиза.")
-    #     else:
-    #         print(f"Ошибка HTTP: {e.code} - {e.reason}")
-    #     return False
-    # except Exception as e:
-    #     print(f"Произошла ошибка: {e}")
-    #     return False
 
 def logic_test_server_download():
     threading.Thread(target=download_from_repo, args=("https://github.com/vokradus/LogicTestServer", "LogicTestServer.exe"))
@@ -152,6 +104,11 @@ root.config(bg='light blue')
 label = tkinter.Label(root, text="Logic Test Teacher", font=("Times new roman", 48, "bold"), bg='light blue')
 label.pack(pady=100)
 
+search_frame = tkinter.Frame(root)
+search_frame.pack(fill="x", padx=10, pady=8)
+
+tkinter.Label(search_frame, text="Поиск:").pack(side="left")
+
 db_helper = db_utils.DbHelper("students_results.db", "students_results", [
     ["test_name", "TEXT"],
     ["finish_time", "TEXT"],
@@ -172,6 +129,19 @@ while flag:
         time.sleep(2)
         print(1)
 
+
+search_var = tkinter.StringVar()
+search_var.trace_add("write", lambda *args: table.filter_table(search_var.get()))
+
+search_entry = tkinter.Entry(search_frame, textvariable=search_var)
+search_entry.pack(side="left", fill="x", expand=True, padx=(8, 8))
+
+
+tkinter.Button(
+    search_frame,
+    text="Сбросить",
+    command=lambda: search_var.set("")
+).pack(side="right")
 
 reload_thread = threading.Thread(target=table_refresh, args=(table, db_helper), daemon=True)
 reload_thread.start()
