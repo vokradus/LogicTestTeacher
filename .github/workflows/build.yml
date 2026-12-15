@@ -16,7 +16,7 @@ jobs:
       - name: Установка 32-битного Python 3.8 (для Windows 7)
         uses: actions/setup-python@v5
         with:
-          python-version: '3.8'
+          python-version: '3.6'
           architecture: 'x86'
 
       - name: Установка зависимостей
