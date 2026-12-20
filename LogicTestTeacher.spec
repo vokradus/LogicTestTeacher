@@ -6,7 +6,8 @@ a = Analysis(
     pathex=[],
     binaries=[],
     datas=[
-        ('icon.png', '.')
+        ('icon.png', '.'),
+        ('icon.ico', '.')
     ],
     hiddenimports=[
         'pillow',
