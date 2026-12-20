@@ -1,6 +1,5 @@
 future
 tksheet==5.5.0
-screeninfo
 requests
 psutil
 pillow

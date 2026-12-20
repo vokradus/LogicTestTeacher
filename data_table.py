@@ -2,7 +2,6 @@ import sqlite3
 import tkinter as tk
 from tksheet import Sheet
 from tkinter import messagebox
-import screeninfo
 
 
 class DataTable:
@@ -22,7 +21,7 @@ class DataTable:
             data=self.data,
             headers=self.headers,
             width=1050,
-            height=int(screeninfo.get_monitors()[0].height / 3 * 2 - 50)
+            height=int(root.winfo_screenheight() / 3 * 2 - 50)
         )
         self.table.enable_bindings((
             "single_select",

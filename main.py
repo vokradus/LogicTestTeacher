@@ -1,7 +1,6 @@
 import sys
 import threading
 import tkinter
-import screeninfo
 import requests
 import data_table
 import os
@@ -93,7 +92,7 @@ if os.path.exists(f'{cwd}/LogicTestServer.exe') and not is_exe_running('LogicTes
 root = tkinter.Tk()
 root.title("Logic Test Teacher")
 root.iconbitmap(resource_path('icon.ico'))
-root.geometry(f'{screeninfo.get_monitors()[0].width}x{screeninfo.get_monitors()[0].height}')
+root.geometry(f'{root.winfo_screenwidth()}x{root.winfo_screenheight()}')
 root.config(bg='light blue')
 
 label = tkinter.Label(root, text="Logic Test Teacher", font=("Times new roman", 48, "bold"), bg='light blue')
