@@ -1,19 +1,14 @@
-import json
 import sys
 import threading
 import tkinter
-import tksheet
 import screeninfo
-from past.builtins import reload
 import requests
 import data_table
 import os
 from tkinter import messagebox
-import urllib.request
 import subprocess
 import db_utils
 import time
-import sqlite3
 import psutil
 
 cwd = os.getcwd()
@@ -97,7 +92,7 @@ if os.path.exists(f'{cwd}/LogicTestServer.exe') and not is_exe_running('LogicTes
 
 root = tkinter.Tk()
 root.title("Logic Test Teacher")
-root.iconphoto(True, tkinter.PhotoImage(file=resource_path('icon.png')))
+root.iconbitmap(resource_path('icon.ico'))
 root.geometry(f'{screeninfo.get_monitors()[0].width}x{screeninfo.get_monitors()[0].height}')
 root.config(bg='light blue')
 
