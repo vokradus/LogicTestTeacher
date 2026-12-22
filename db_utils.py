@@ -43,7 +43,7 @@ class DbHelper:
             for file in result_files:
                 result = json.loads(file.read_text())
                 cursor.execute(f'INSERT INTO {self.table_name} ({cols_string}) VALUES ({values_string})', [result[col[0]] for col in self.table_columns])
-                file.unlink(missing_ok=True)
+                file.unlink()
             conn.commit()
             conn.close()
 
